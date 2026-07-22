@@ -244,8 +244,8 @@ class Model(L.LightningModule):
         diff_ref = refs[:, 1] - prev_ref
         diff_pred = preds[:, 1] - prev_pred
 
-        mask = self.feature_loss(preds[:, 1], refs[:, 1]).detach()
-        prev_mask = self.feature_loss(prev_pred, prev_ref).detach()
+        mask = self.feature_loss.normalized_mask(preds[:, 1], refs[:, 1]).detach()
+        prev_mask = self.feature_loss.normalized_mask(prev_pred, prev_ref).detach()
 
         temporal = torch.mean(torch.abs(diff_pred - diff_ref), dim=1)
         spatial = torch.mean(torch.abs(preds[:, 1] - refs[:, 1]) * mask, dim=1) + \
